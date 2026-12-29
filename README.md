@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-Without a `.env` file you get the public site with the demo closed. `npm test` runs the access test, and `npm run build` makes the production build.
+It needs Node 24. Without a `.env` file you get the public site with the demo closed. `npm test` runs the access test, and `npm run build` makes the production build.
 
 To open the rest of the app, copy `.env.example` to `.env` and fill in every value. You need:
 
@@ -61,7 +61,7 @@ I checked that the app starts with a `.env` file, but not the full setup with a 
 - **August 2024:** MetaMask and Appwrite accounts.
 - **October and November 2024:** voter registration, elections, join codes and voting. The tag `original-2024` is the last commit from that year.
 - **January 2025:** last version that deployed.
-- **December 2025:** server code rewritten. The build failed on Vercel, so it never went live.
+- **December 2025:** server code rewritten. The build failed on Vercel over two folders whose names differed only by case, so it never went live.
 - **December 2026:** public demo closed, access checks added, invented claims removed from the site.
 
 ## Parked
