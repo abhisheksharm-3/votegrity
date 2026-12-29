@@ -6,18 +6,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
-import { Shield, Lock, Zap, ChevronRight, Github, Twitter, LucideIcon, ArrowRight, Check } from "lucide-react"
+import { Shield, Lock, Zap, Github, Twitter, LucideIcon, ArrowRight, Check } from "lucide-react"
 import Layout from "@/components/layout/Layout"
 import Link from "next/link"
 import FlickeringGrid from "@/components/ui/flickering-grid"
-
-const lineChartData = [
-  { year: '2021', users: 1000 },
-  { year: '2022', users: 5000 },
-  { year: '2023', users: 20000 },
-  { year: '2024', users: 50000 },
-]
 
 interface TechBadgeProps {
   children: React.ReactNode
@@ -82,53 +74,6 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon: Icon, title, descriptio
   )
 }
 
-const GrowthChart: React.FC = () => (
-  <div className="h-[300px] mt-12">
-    <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={lineChartData}>
-        <defs>
-          <linearGradient id="userGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#059669" stopOpacity={0.3} />
-            <stop offset="95%" stopColor="#059669" stopOpacity={0} />
-          </linearGradient>
-        </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.1)" />
-        <XAxis
-          dataKey="year"
-          stroke="#374151"
-          tickLine={false}
-          axisLine={false}
-        />
-        <YAxis
-          stroke="#374151"
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={(value) => `${value.toLocaleString()}`}
-        />
-        <Tooltip
-          contentStyle={{
-            backgroundColor: 'white',
-            border: '1px solid #e5e7eb',
-            borderRadius: '8px',
-            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
-            color: '#1f2937'
-          }}
-          formatter={(value: number) => [value.toLocaleString(), 'Users']}
-        />
-        <Line
-          type="monotone"
-          dataKey="users"
-          stroke="#059669"
-          strokeWidth={2}
-          dot={{ r: 4, fill: '#059669' }}
-          activeDot={{ r: 6, fill: '#059669' }}
-          fill="url(#userGradient)"
-        />
-      </LineChart>
-    </ResponsiveContainer>
-  </div>
-)
-
 const MinimalVotegrity: React.FC = () => {
   return (
     <Layout>
@@ -156,7 +101,7 @@ const MinimalVotegrity: React.FC = () => {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
-                    Blockchain Voting Platform
+                    Learning Project, 2024
                   </span>
                 </Badge>
               </motion.div>
@@ -166,9 +111,9 @@ const MinimalVotegrity: React.FC = () => {
                 transition={{ delay: 0.3 }}
                 className="text-6xl font-light text-gray-900 mb-6 tracking-tight leading-tight"
               >
-                The Future of{' '}
+                Learning Solidity by{' '}
                 <span className="text-emerald-600 font-normal">
-                  Digital Democracy
+                  Building a Voting App
                 </span>
               </motion.h1>
               <motion.p
@@ -177,8 +122,8 @@ const MinimalVotegrity: React.FC = () => {
                 transition={{ delay: 0.4 }}
                 className="text-xl text-gray-600 mb-10 leading-relaxed"
               >
-                Experience secure, transparent, and decentralized voting powered by
-                cutting-edge blockchain technology
+                A prototype that keeps votes in an Ethereum smart contract. It was never
+                finished or audited, and must not be used for a real election.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -217,12 +162,12 @@ const MinimalVotegrity: React.FC = () => {
               >
                 <FeatureCard
                   icon={Shield}
-                  title="Military-Grade Security"
-                  description="End-to-end encryption with immutable blockchain records"
+                  title="Votes in a Contract"
+                  description="A Solidity contract stores each election and counts its votes"
                   benefits={[
-                    'Multi-factor authentication',
-                    'Quantum-resistant encryption',
-                    'Automated security audits'
+                    'Rejects unknown candidates',
+                    'Checks start and end times',
+                    'Never audited'
                   ]}
                 />
               </motion.div>
@@ -234,12 +179,12 @@ const MinimalVotegrity: React.FC = () => {
               >
                 <FeatureCard
                   icon={Lock}
-                  title="Zero-Knowledge Privacy"
-                  description="Advanced cryptographic proofs protect voter identity"
+                  title="One Vote per Wallet"
+                  description="The contract refuses a second vote from the same address"
                   benefits={[
-                    'Anonymous voting',
-                    'Verifiable results',
-                    'GDPR compliant'
+                    'Votes are not anonymous',
+                    'One person can own many wallets',
+                    'Login also checks the wallet'
                   ]}
                 />
               </motion.div>
@@ -251,17 +196,16 @@ const MinimalVotegrity: React.FC = () => {
               >
                 <FeatureCard
                   icon={Zap}
-                  title="Lightning Fast"
-                  description="Optimized smart contracts for minimal transaction times"
+                  title="Owner Approval"
+                  description="Voters join with a code, then the election owner approves them"
                   benefits={[
-                    'Sub-second confirmation',
-                    'Scalable architecture',
-                    'Real-time results'
+                    'Approval lives in Appwrite',
+                    'The contract does not know about it',
+                    'Results need a manual tally'
                   ]}
                 />
               </motion.div>
             </div>
-            <GrowthChart />
           </section>
 
           {/* About & Tech Stack Section */}
@@ -319,7 +263,7 @@ const MinimalVotegrity: React.FC = () => {
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 mb-4">Tech Stack</h3>
                   <div className="flex flex-wrap gap-2">
-                    {['Next.js 14', 'React', 'TypeScript', 'Tailwind CSS', 'Solidity', 'Hardhat', 'Ethers.js', 'IPFS'].map((tech) => (
+                    {['Next.js 14', 'React', 'TypeScript', 'Tailwind CSS', 'Solidity', 'Hardhat', 'Ethers.js', 'Appwrite'].map((tech) => (
                       <TechBadge key={tech}>{tech}</TechBadge>
                     ))}
                   </div>
@@ -328,10 +272,9 @@ const MinimalVotegrity: React.FC = () => {
                 <div>
                   <h3 className="text-lg font-medium text-gray-900 mb-4">About the Project</h3>
                   <p className="text-gray-600 leading-relaxed text-lg">
-                    Votegrity represents the convergence of blockchain security and modern web interfaces.
-                    Built with a relentless focus on transparency and user privacy, it leverages zero-knowledge
-                    proofs and smart contracts to ensure tamper-proof, verifiable voting processes while
-                    maintaining an intuitive user experience.
+                    I started Votegrity in June 2024 to learn Solidity. Accounts, voter details and candidates
+                    are kept in Appwrite, and votes go to a smart contract through MetaMask. The deployed
+                    version never fully worked. The README explains what broke and why.
                   </p>
                 </div>
               </div>

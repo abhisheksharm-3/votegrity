@@ -1,16 +1,11 @@
-import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
+import { NextResponse } from "next/server";
+import { getLoggedInUser } from "@/actions";
 
-export function GET() {
-  try {
-    const session = cookies().get("votegrity-session");
-    if (session) {
-      return NextResponse.json({ isLoggedIn: true });
-    } else {
-      return NextResponse.json({ isLoggedIn: false });
-    }
-  } catch (error) {
-    console.error('Error checking session:', error);
-    return NextResponse.json({ isLoggedIn: false });
-  }
+export const dynamic = "force-dynamic";
+
+/**
+ * Reports whether the session cookie belongs to a real, current session
+ */
+export async function GET() {
+  return NextResponse.json({ isLoggedIn: (await getLoggedInUser()) !== null });
 }

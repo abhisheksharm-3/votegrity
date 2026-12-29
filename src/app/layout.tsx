@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Votegrity",
-  description: "Blockchain Based dApp Voting WebApp",
+  description: "A 2024 prototype voting app, built to learn Solidity. Not for real elections.",
 };
 
 export default function RootLayout({

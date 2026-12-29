@@ -24,8 +24,8 @@ export default function Home() {
           </span>
           <h1 className="font-playfair text-8xl font-bold text-center lg:text-left">Vote Today.</h1>
           <span className="text-center lg:text-left">
-            An online voting system that will replace <br /> the centralized
-            voting system.
+            A 2024 prototype of on-chain voting, <br /> built to learn
+            Solidity. Not for real elections.
           </span>
           <div className="flex gap-5">
             <Button as={Link} className="bg-maindark text-white uppercase font-normal tracking-widest" href="/register">
@@ -44,7 +44,7 @@ export default function Home() {
             {" "}
             <FaEthereum className="text-[#72a269] text-3xl" />{" "}
             <span className="text-gray-400 text-sm">
-              Backed by Ethereum Technology
+              Built with Solidity and ethers.js
             </span>
           </span>
         </div>

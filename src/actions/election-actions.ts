@@ -6,6 +6,7 @@
 import { ID, Query } from "node-appwrite";
 import { createAdminClient } from "./appwrite-client";
 import { getLoggedInUser } from "./auth-actions";
+import { requireElectionParticipant } from "./election-access";
 import { APPWRITE_CONFIG, JOIN_CODE_LENGTH, JOIN_CODE_CHARSET, MAX_JOIN_CODE_ATTEMPTS } from "@/lib/constants";
 import type { ApiResponseType, ElectionType, CandidateType, CreateElectionInputType, ElectionDocumentType, CandidateDocumentType } from "@/types";
 
@@ -145,20 +146,20 @@ export async function fetchOwnedElections(): Promise<ApiResponseType<ElectionTyp
 }
 
 /**
- * Gets detailed information about an election including candidates
+ * Gets an election and its candidates. Only its owner and enrolled voters may call it.
  */
 export async function getElectionDetails(
     electionId: string
 ): Promise<ApiResponseType<{ election: ElectionType; candidates: CandidateType[] }>> {
+    const access = await requireElectionParticipant(electionId);
+    if (!access.success) {
+        return access;
+    }
+
+    const { election } = access.data;
     const { databases } = await createAdminClient();
 
     try {
-        const election = await databases.getDocument<ElectionDocumentType>(
-            APPWRITE_CONFIG.DATABASE_ID,
-            APPWRITE_CONFIG.COLLECTIONS.ELECTIONS,
-            electionId
-        );
-
         const candidateDocs = await databases.listDocuments<CandidateDocumentType>(
             APPWRITE_CONFIG.DATABASE_ID,
             APPWRITE_CONFIG.COLLECTIONS.CANDIDATES,

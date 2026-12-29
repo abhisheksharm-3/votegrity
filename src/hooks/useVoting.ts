@@ -102,7 +102,7 @@ export function useVotingStatus(electionId: string, userId: string) {
     return useQuery({
         queryKey: QUERY_KEYS.VOTING_STATUS(electionId, userId),
         queryFn: async (): Promise<VotingStatusType> => {
-            const result = await checkVotingStatus(electionId, userId);
+            const result = await checkVotingStatus(electionId);
             if (!result.success) {
                 return { hasVoted: false };
             }

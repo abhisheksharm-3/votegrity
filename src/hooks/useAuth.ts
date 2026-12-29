@@ -29,7 +29,7 @@ export function useAuth() {
 
     const walletQuery = useQuery({
         queryKey: QUERY_KEYS.WALLET(userQuery.data?.$id ?? ""),
-        queryFn: () => getWalletAddress(userQuery.data!.$id),
+        queryFn: () => getWalletAddress(),
         enabled: !!userQuery.data?.$id,
     });
 

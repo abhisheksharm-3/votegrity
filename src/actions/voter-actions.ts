@@ -6,23 +6,26 @@
 import { ID, Query } from "node-appwrite";
 import { createAdminClient } from "./appwrite-client";
 import { getLoggedInUser } from "./auth-actions";
-import { APPWRITE_CONFIG } from "@/lib/constants";
-import type { ApiResponseType, RegisteredVoterType, PendingVoterType, VoterStatusType, RegisteredVoterDocumentType, UserElectionDocumentType } from "@/types";
+import { requireElectionOwner } from "./election-access";
+import { APPWRITE_CONFIG, VOTER_DECISION_OPTIONS } from "@/lib/constants";
+import type { ApiResponseType, RegisteredVoterType, PendingVoterType, VoterDecisionType, RegisteredVoterDocumentType, UserElectionDocumentType } from "@/types";
 
 /**
- * Checks if a user is registered as a voter
+ * Gets the logged-in user's own voter registration, or null if they have none
  */
+export async function checkRegisteredVoter(): Promise<ApiResponseType<RegisteredVoterType | null>> {
+    const user = await getLoggedInUser();
+    if (!user) {
+        return { success: false, error: "User not authenticated" };
+    }
 
-export async function checkRegisteredVoter(
-    userId: string
-): Promise<ApiResponseType<RegisteredVoterType | null>> {
     const { databases } = await createAdminClient();
 
     try {
         const documents = await databases.listDocuments<RegisteredVoterDocumentType>(
             APPWRITE_CONFIG.DATABASE_ID,
             APPWRITE_CONFIG.COLLECTIONS.REGISTERED_VOTERS,
-            [Query.equal("userID", userId), Query.limit(1)]
+            [Query.equal("userID", user.$id), Query.limit(1)]
         );
 
         if (documents.documents.length === 0) {
@@ -120,13 +123,14 @@ export async function submitVoterRegistration(
 }
 
 /**
- * Fetches pending voters for an election
+ * Fetches pending voters for an election. Only the election's owner may call it.
  */
 export async function fetchPendingVoters(
     electionId: string
 ): Promise<ApiResponseType<PendingVoterType[]>> {
-    if (!electionId) {
-        return { success: false, error: "Election ID is required" };
+    const access = await requireElectionOwner(electionId);
+    if (!access.success) {
+        return access;
     }
 
     const { databases } = await createAdminClient();
@@ -174,13 +178,22 @@ export async function fetchPendingVoters(
 }
 
 /**
- * Updates a voter's status for an election
+ * Approves or rejects a voter. Only the election's owner may call it.
  */
 export async function updateVoterStatus(
     electionId: string,
     userId: string,
-    status: VoterStatusType
+    status: VoterDecisionType
 ): Promise<ApiResponseType<null>> {
+    const access = await requireElectionOwner(electionId);
+    if (!access.success) {
+        return access;
+    }
+
+    if (!VOTER_DECISION_OPTIONS.includes(status)) {
+        return { success: false, error: "Voters can only be approved or rejected" };
+    }
+
     const { databases } = await createAdminClient();
 
     try {

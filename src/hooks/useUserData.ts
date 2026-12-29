@@ -70,8 +70,8 @@ export function useUserData(): UserDataHookResultType {
         setUser(loggedInUser);
 
         const [walletResult, voterResult, electionsResult] = await Promise.all([
-          getWalletAddress(loggedInUser.$id),
-          checkRegisteredVoter(loggedInUser.$id),
+          getWalletAddress(),
+          checkRegisteredVoter(),
           getUserElections(),
         ]);
 
@@ -88,7 +88,7 @@ export function useUserData(): UserDataHookResultType {
 
           const votingStatusData: Record<string, VotingStatusType> = {};
           for (const election of electionsResult.data) {
-            const statusResult = await checkVotingStatus(election.id, loggedInUser.$id);
+            const statusResult = await checkVotingStatus(election.id);
             if (statusResult.success) {
               votingStatusData[election.id] = statusResult.data;
             }
@@ -163,7 +163,7 @@ export function useUserData(): UserDataHookResultType {
             setElections(electionsResult.data);
 
             if (user) {
-              const statusResult = await checkVotingStatus(result.data.electionId, user.$id);
+              const statusResult = await checkVotingStatus(result.data.electionId);
               if (statusResult.success) {
                 setVotingStatus((prev) => ({
                   ...prev,
@@ -197,7 +197,7 @@ export function useUserData(): UserDataHookResultType {
 
       try {
         const [statusResult] = await Promise.all([
-          checkVotingStatus(electionId, user.$id),
+          checkVotingStatus(electionId),
           handleFetchElectionStats(electionId),
         ]);
 
