@@ -163,7 +163,6 @@ export default function UserSettings() {
                                                     </SelectTrigger>
                                                     <SelectContent>
                                                         <SelectItem value="blockchain">Blockchain-based</SelectItem>
-                                                        <SelectItem value="encrypted">End-to-end Encrypted</SelectItem>
                                                         <SelectItem value="traditional">Traditional (for non-critical votes)</SelectItem>
                                                     </SelectContent>
                                                 </Select>

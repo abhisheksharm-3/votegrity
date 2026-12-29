@@ -36,9 +36,8 @@ export async function signUpWithEmail(
     password: string,
     walletAddress: string
 ): Promise<ApiResponseType<{ userId: string }>> {
-    const { account, databases } = await createAdminClient();
-
     try {
+        const { account, databases } = await createAdminClient();
         const user = await account.create(ID.unique(), email, password, name);
         const session = await account.createEmailPasswordSession(email, password);
 
@@ -74,9 +73,8 @@ export async function loginWithEmailAndWallet(
     password: string,
     walletAddress: string
 ): Promise<ApiResponseType<{ sessionId: string }>> {
-    const { account, databases } = await createAdminClient();
-
     try {
+        const { account, databases } = await createAdminClient();
         const session = await account.createEmailPasswordSession(email, password);
 
         const document = await databases.getDocument(
@@ -125,18 +123,21 @@ export async function signOut(): Promise<ApiResponseType<null>> {
 }
 
 /**
- * Gets the wallet address for a user
+ * Gets the wallet address of the logged-in user
  */
-export async function getWalletAddress(
-    userId: string
-): Promise<ApiResponseType<{ walletAddress: string }>> {
+export async function getWalletAddress(): Promise<ApiResponseType<{ walletAddress: string }>> {
+    const user = await getLoggedInUser();
+    if (!user) {
+        return { success: false, error: "User not authenticated" };
+    }
+
     const { databases } = await createAdminClient();
 
     try {
         const document = await databases.getDocument(
             APPWRITE_CONFIG.DATABASE_ID,
             APPWRITE_CONFIG.COLLECTIONS.USERS,
-            userId
+            user.$id
         );
         return { success: true, data: { walletAddress: document.walletAddress } };
     } catch (error) {

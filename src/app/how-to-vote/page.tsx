@@ -66,7 +66,7 @@ const HowToVote: React.FC = () => {
                 transition={{ delay: 0.2 }}
                 className="text-xl text-gray-600 leading-relaxed"
               >
-                Empowering democratic decisions through blockchain technology
+                How the prototype was meant to work. The public demo is closed.
               </motion.p>
             </motion.div>
 
@@ -92,13 +92,13 @@ const MainView: React.FC<{ setView: (view: View) => void }> = ({ setView }) => (
     <RoleCard
       icon={<Users className="h-20 w-20 text-emerald-600" />}
       title="I'm a Voter"
-      description="Participate in secure, transparent voting events on Votegrity."
+      description="Join an election with a code and vote from your wallet."
       onClick={() => setView("voter")}
     />
     <RoleCard
       icon={<ClipboardList className="h-20 w-20 text-emerald-600" />}
       title="I'm a Voting Organizer"
-      description="Create and manage decentralized voting events with ease."
+      description="Create an election, approve voters and read the result."
       onClick={() => setView("organizer")}
     />
   </motion.div>
@@ -134,11 +134,11 @@ const VoterInstructions: React.FC<{ onBack: () => void }> = ({ onBack }) => (
   <InstructionsView
     title="How to Vote on Votegrity"
     steps={[
-      { icon: <Wallet />, title: "Connect Wallet", description: "Securely link your Ethereum wallet to access voting features." },
-      { icon: <CheckCircle />, title: "Verify Eligibility", description: "We'll confirm your voting rights based on predefined criteria." },
-      { icon: <FileText />, title: "Review Proposals", description: "Examine detailed voting proposals and supporting documents." },
-      { icon: <Vote />, title: "Cast Your Vote", description: "Submit your decision securely on the blockchain." },
-      { icon: <BarChart3 />, title: "Track Results", description: "Monitor live voting progress and view final outcomes." },
+      { icon: <Wallet />, title: "Connect Wallet", description: "Link your MetaMask wallet when you register and log in." },
+      { icon: <CheckCircle />, title: "Verify Eligibility", description: "Register your details, join with a code, and wait for the owner to approve you." },
+      { icon: <FileText />, title: "Review Proposals", description: "Read about the election and its candidates." },
+      { icon: <Vote />, title: "Cast Your Vote", description: "Confirm the transaction in MetaMask to send your vote to the contract." },
+      { icon: <BarChart3 />, title: "Track Results", description: "See the turnout, and the winner once votes are tallied." },
     ]}
     onBack={onBack}
   />
@@ -149,10 +149,10 @@ const OrganizerInstructions: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     title="Organize Voting on Votegrity"
     steps={[
       { icon: <Wallet />, title: "Connect Wallet", description: "Link your Ethereum wallet to access organizer features." },
-      { icon: <PenTool />, title: "Draft Proposal", description: "Create a comprehensive voting proposal with multiple options." },
-      { icon: <Lock />, title: "Set Parameters", description: "Define voting rules, eligibility, and timeframes." },
-      { icon: <Users />, title: "Engage Voters", description: "Invite eligible participants and promote your voting event." },
-      { icon: <BarChart3 />, title: "Analyze & Conclude", description: "Monitor voting activity and certify final results." },
+      { icon: <PenTool />, title: "Draft Proposal", description: "Name the election and add its candidates." },
+      { icon: <Lock />, title: "Set Parameters", description: "Choose when voting starts and ends." },
+      { icon: <Users />, title: "Engage Voters", description: "Share the join code, then approve or reject each voter." },
+      { icon: <BarChart3 />, title: "Analyze & Conclude", description: "Watch the turnout, then have an admin tally the votes." },
     ]}
     onBack={onBack}
   />

@@ -55,6 +55,7 @@ export const GENDER_OPTIONS = ["male", "female", "other"] as const;
 export const ID_TYPE_OPTIONS = ["driverLicense", "stateID", "passport"] as const;
 export const CITIZENSHIP_OPTIONS = ["citizen", "permanentResident"] as const;
 export const VOTER_STATUS_OPTIONS = ["pending", "approved", "rejected", "voted"] as const;
+export const VOTER_DECISION_OPTIONS = ["approved", "rejected"] as const;
 
 /**
  * Animation variants for framer-motion

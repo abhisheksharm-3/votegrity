@@ -6,6 +6,7 @@
 import { ID, Query } from "node-appwrite";
 import { createAdminClient } from "./appwrite-client";
 import { getLoggedInUser } from "./auth-actions";
+import { requireElectionParticipant } from "./election-access";
 import { APPWRITE_CONFIG } from "@/lib/constants";
 import type {
     ApiResponseType,
@@ -73,6 +74,10 @@ export async function castVote(
             return { success: false, error: "You have already cast your vote in this election" };
         }
 
+        if (registrations.documents[0].status !== "approved") {
+            return { success: false, error: "The election owner has not approved you to vote" };
+        }
+
         if (!election.candidates.includes(candidateId)) {
             return { success: false, error: "Invalid candidate selection" };
         }
@@ -111,6 +116,11 @@ export async function castVote(
 export async function getVotingStatistics(
     electionId: string
 ): Promise<ApiResponseType<ElectionStatsType>> {
+    const access = await requireElectionParticipant(electionId);
+    if (!access.success) {
+        return access;
+    }
+
     const { databases } = await createAdminClient();
 
     try {
@@ -151,6 +161,11 @@ export async function getVotingStatistics(
 export async function getLeadingCandidate(
     electionId: string
 ): Promise<ApiResponseType<LeadingCandidateType>> {
+    const access = await requireElectionParticipant(electionId);
+    if (!access.success) {
+        return access;
+    }
+
     const { databases } = await createAdminClient();
 
     try {
@@ -214,19 +229,23 @@ export async function getLeadingCandidate(
 }
 
 /**
- * Checks if a user has voted in an election
+ * Checks if the logged-in user has voted in an election
  */
 export async function checkVotingStatus(
-    electionId: string,
-    userId: string
+    electionId: string
 ): Promise<ApiResponseType<VotingStatusType>> {
+    const user = await getLoggedInUser();
+    if (!user) {
+        return { success: false, error: "User not authenticated" };
+    }
+
     const { databases } = await createAdminClient();
 
     try {
         const votes = await databases.listDocuments<VoteDocumentType>(
             APPWRITE_CONFIG.DATABASE_ID,
             APPWRITE_CONFIG.COLLECTIONS.VOTES,
-            [Query.equal("userID", userId), Query.equal("electionId", electionId), Query.limit(1)]
+            [Query.equal("userID", user.$id), Query.equal("electionId", electionId), Query.limit(1)]
         );
 
         if (votes.documents.length > 0) {
@@ -254,6 +273,11 @@ export async function getCandidateDetails(
     candidateId: string,
     electionId: string
 ): Promise<ApiResponseType<CandidateType>> {
+    const access = await requireElectionParticipant(electionId);
+    if (!access.success) {
+        return access;
+    }
+
     const { databases } = await createAdminClient();
 
     try {

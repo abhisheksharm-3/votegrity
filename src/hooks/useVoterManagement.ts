@@ -10,7 +10,7 @@ import {
     checkRegisteredVoter,
     submitVoterRegistration,
 } from "@/actions";
-import type { PendingVoterType, VoterStatusType, RegisteredVoterType } from "@/types";
+import type { PendingVoterType, VoterDecisionType, RegisteredVoterType } from "@/types";
 
 const QUERY_KEYS = {
     PENDING_VOTERS: (electionId: string) => ["pendingVoters", electionId] as const,
@@ -18,7 +18,7 @@ const QUERY_KEYS = {
 };
 
 type VoterActionResultType = {
-    type: "approve" | "reject" | "vote" | null;
+    type: "approve" | "reject" | null;
     success: boolean;
     message: string;
 };
@@ -47,10 +47,10 @@ export function useVoterManagement(electionId: string) {
             status,
         }: {
             userId: string;
-            status: VoterStatusType;
+            status: VoterDecisionType;
         }): Promise<VoterActionResultType> => {
             const result = await updateVoterStatus(electionId, userId, status);
-            const actionType = status === "approved" ? "approve" : status === "rejected" ? "reject" : "vote";
+            const actionType = status === "approved" ? "approve" : "reject";
 
             if (!result.success) {
                 return { type: actionType, success: false, message: result.error };
@@ -65,7 +65,7 @@ export function useVoterManagement(electionId: string) {
         },
     });
 
-    function handleUpdateVoter(userId: string, status: VoterStatusType) {
+    function handleUpdateVoter(userId: string, status: VoterDecisionType) {
         return updateStatusMutation.mutateAsync({ userId, status });
     }
 
@@ -91,7 +91,7 @@ export function useRegisteredVoter(userId: string) {
     return useQuery({
         queryKey: QUERY_KEYS.REGISTERED_VOTER(userId),
         queryFn: async (): Promise<RegisteredVoterType | null> => {
-            const result = await checkRegisteredVoter(userId);
+            const result = await checkRegisteredVoter();
             if (!result.success) {
                 throw new Error(result.error);
             }

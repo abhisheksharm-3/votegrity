@@ -51,7 +51,7 @@ export default function HomePage() {
                 router.push("/login");
             } else {
                 setUser(loggedInUser);
-                const response = await getWalletAddress(loggedInUser.$id);
+                const response = await getWalletAddress();
                 if (response.success && response.data) {
                     setWalletAddress(response.data.walletAddress);
                 }

@@ -2,11 +2,12 @@
  * Voter registration and voting related types
  */
 
-import { ID_TYPE_OPTIONS, CITIZENSHIP_OPTIONS, VOTER_STATUS_OPTIONS } from "@/lib/constants";
+import { ID_TYPE_OPTIONS, CITIZENSHIP_OPTIONS, VOTER_STATUS_OPTIONS, VOTER_DECISION_OPTIONS } from "@/lib/constants";
 
 export type IdTypeType = (typeof ID_TYPE_OPTIONS)[number];
 export type CitizenshipStatusType = (typeof CITIZENSHIP_OPTIONS)[number];
 export type VoterStatusType = (typeof VOTER_STATUS_OPTIONS)[number];
+export type VoterDecisionType = (typeof VOTER_DECISION_OPTIONS)[number];
 
 export type RegisteredVoterType = {
     id: string;
